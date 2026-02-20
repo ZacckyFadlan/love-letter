@@ -1,0 +1,447 @@
+#envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  margin: 0 auto;
+  background-color: #d9534f; /* Warm romantic red */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 0 40px rgba(217, 83, 79, 0.5);
+  perspective: 1000px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+#envelope:hover {
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3), 0 0 50px rgba(217, 83, 79, 0.7);
+  transform: translateY(-5px);
+}
+
+.valentine-greeting {
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: "Dancing Script", cursive;
+}
+
+.valentine-greeting p {
+  margin: 8px 0;
+  font-size: 1.3rem;
+  color: #d9534f;
+  font-weight: 600;
+  animation: fadeInScale 0.8s ease-in-out forwards;
+}
+
+.valentine-greeting p:nth-child(1) {
+  animation-delay: 0s;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.valentine-greeting p:nth-child(2) {
+  animation-delay: 0.3s;
+  font-size: 1.1rem;
+}
+
+.valentine-greeting p:nth-child(3) {
+  animation-delay: 0.6s;
+  font-size: 1.1rem;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.flap {
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 0px solid transparent;
+  border-top: 160px solid #d9534f; /* Lebih besar untuk tutup penuh */
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.pocket {
+  border-left: 140px solid #f5a3a2; /* Soft pinkish red for the pocket */
+  border-right: 140px solid #f5a3a2;
+  border-bottom: 90px solid #ff6f61; /* Lighter romantic red */
+  border-top: 90px solid transparent;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.letter {
+  position: relative;
+  background-color: #fff;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  height: 90%;
+  top: 5%;
+  border-radius: 6px;
+  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+  font-family: "Dancing Script", cursive;
+  padding: 15px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.letter:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.words {
+  position: relative;
+  left: 0;
+  width: 100%;
+  height: auto;
+  background-color: transparent;
+  margin: 8px 0;
+  font-family: "Dancing Script", cursive;
+  color: #333;
+}
+
+.words.line1 {
+  font-size: 0.9rem;
+  text-align: left;
+  font-weight: bold;
+}
+
+.words.line2 {
+  text-align: center;
+  font-size: 1rem;
+}
+
+.words.line3 {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.words.line4 {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.words.line5 {
+  font-size: 0.95rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.words.line6 {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.words.line7 {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.words.line8 {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.words.line9 {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.words.line10 {
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #d9534f;
+}
+
+.words.line11 {
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #d9534f;
+}
+
+.words.line12 {
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #d9534f;
+}
+
+.words.line13 {
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #d9534f;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0s, z-index 0.6s;
+  z-index: 1;
+  opacity: 1;
+}
+
+.open .pocket {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.2s;
+  transform: none;
+}
+
+.close .flap {
+  transform: rotateX(0deg);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s, opacity 0.4s ease 0s, z-index 1s;
+  z-index: 5;
+  opacity: 1;
+}
+
+.close .letter {
+  transform: translateY(0px);
+  transition: transform 0.5s ease 0.4s, z-index 1s, opacity 0.4s ease;
+  z-index: 1;
+  opacity: 1;
+}
+
+.open .letter {
+  transform: translateY(-80px);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s, z-index 0.6s, opacity 0.5s ease 0.4s;
+  z-index: 2;
+  opacity: 1;
+}
+
+.hearts {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  right: 10%;
+  pointer-events: none;
+}
+
+.heart:before,
+.heart:after {
+  position: absolute;
+  content: "";
+  left: 50px;
+  top: 0;
+  width: 50px;
+  height: 80px;
+  background: #e60073; /* Deep romantic pink */
+  border-radius: 50px 50px 0 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+
+.heart:after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+.close .heart {
+  opacity: 0;
+  -webkit-animation: none;
+  animation: none;
+}
+
+.a1 {
+  left: 20%;
+  transform: scale(0.6);
+  opacity: 1;
+  -webkit-animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
+  -moz-animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
+  -webkit-animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-delay: 0.7s;
+  animation-delay: 0.7s;
+}
+
+.a2 {
+  left: 55%;
+  transform: scale(1);
+  opacity: 1;
+  -webkit-animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
+  -moz-animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
+  -webkit-animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-delay: 0.7s;
+  animation-delay: 0.7s;
+}
+
+.a3 {
+  left: 10%;
+  transform: scale(0.8);
+  opacity: 1;
+  -webkit-animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
+  -moz-animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
+  -webkit-animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-delay: 0.7s;
+  animation-delay: 0.7s;
+}
+
+@-webkit-keyframes slideUp {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: -600px;
+  }
+}
+@keyframes slideUp {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: -600px;
+  }
+}
+@-webkit-keyframes sideSway {
+  0% {
+    margin-left: 0px;
+  }
+  100% {
+    margin-left: 50px;
+  }
+}
+@keyframes sideSway {
+  0% {
+    margin-left: 0px;
+  }
+  100% {
+    margin-left: 50px;
+  }
+}
+body {
+  background: linear-gradient(135deg, #f0e6f6 0%, #ffe6f0 50%, #f0e6f6 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.envlope-wrapper {
+  height: 380px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.envlope-wrapper::before,
+.envlope-wrapper::after {
+  content: "🌹";
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.6;
+  animation: float 6s ease-in-out infinite;
+}
+
+.envlope-wrapper::before {
+  left: 10%;
+  top: 100px;
+  animation-delay: 0s;
+}
+
+.envlope-wrapper::after {
+  right: 10%;
+  top: 120px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.reset {
+  text-align: center;
+  margin-top: 30px;
+  position: relative;
+}
+
+.reset::before {
+  content: "✨ ✨ ✨";
+  display: block;
+  text-align: center;
+  margin-bottom: 15px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.reset button {
+  font-weight: 800;
+  font-style: normal;
+  transition: all 0.1s linear;
+  -webkit-appearance: none;
+  background-color: transparent;
+  border: solid 2px #d9534f;
+  border-radius: 4px;
+  color: #d9534f;
+  display: inline-block;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin: 5px;
+  padding: 10px;
+  line-height: 1em;
+  text-decoration: none;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.reset button:hover {
+  background-color: #d9534f;
+  color: #fff;
+}
